@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practise German B1 and B2 connectors with translation, feedback and spaced review.">
+  <title>Satzverbindungen — German Connector Practice</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Practice navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">↔</span>
+        <div><strong>Satzverbindungen</strong><small>German Connector Practice</small></div>
+      </div>
+      <nav class="mode-nav" aria-label="Modes">
+        <button id="mix" class="nav-button" type="button" aria-current="page"><span class="nav-icon" aria-hidden="true">⤨</span> Smart Mix</button>
+        <button id="history" class="nav-button" type="button"><span class="nav-icon" aria-hidden="true">↻</span> Mistake history <span id="mistake-count" class="count"></span></button>
+      </nav>
+      <details class="topics" open>
+        <summary>Connectors</summary>
+        <div class="connector-nav">
+          <label class="sr-only" for="search">Find a connector</label>
+          <input type="search" id="search" placeholder="Find a connector…" autocomplete="off">
+          <div class="mix-selection">
+            <span id="mix-selection-status" role="status">Check connectors to limit Smart Mix.</span>
+            <button type="button" class="quiet" id="clear-selection" hidden>Clear</button>
+          </div>
+          <nav id="connectors" aria-label="Connectors"></nav>
+        </div>
+      </details>
+      <div class="sidebar-foot"><span class="status-dot" aria-hidden="true"></span><span id="connection">Starter deck available</span></div>
+    </aside>
+
+    <main>
+      <div class="workspace">
+        <header class="page-head">
+          <div class="page-title">
+            <p class="eyebrow" id="section-label">B1–B2 · TRANSLATION PRACTICE</p>
+            <h1 id="page-title" tabindex="-1">Smart Mix</h1>
+            <p id="page-description">A mix of new connectors and practice tailored to your mistakes.</p>
+          </div>
+        </header>
+
+        <section id="practice" aria-label="Practice">
+          <article class="exercise">
+            <div class="prompt-box">
+              <div class="prompt-top">
+                <span class="eyebrow"><span class="language" aria-hidden="true">EN</span> Translate into German</span>
+                <span id="review-label" class="review-label" hidden>↻ Spaced review</span>
+              </div>
+              <p id="english" class="prompt"></p>
+              <p id="instruction" class="instruction"></p>
+            </div>
+
+            <form id="answer-form" class="answer-form">
+              <div class="answer-head">
+                <label for="answer" id="answer-label">Your German translation</label>
+                <div class="type-tools" aria-label="Insert a German character">
+                  <button type="button" data-insert="ä" lang="de">ä</button>
+                  <button type="button" data-insert="ö" lang="de">ö</button>
+                  <button type="button" data-insert="ü" lang="de">ü</button>
+                  <button type="button" data-insert="ß" lang="de">ß</button>
+                </div>
+              </div>
+              <textarea id="answer" placeholder="Type your translation here…" lang="de" autocomplete="off" spellcheck="false" maxlength="1200" aria-describedby="instruction"></textarea>
+              <div class="actions">
+                <div class="action-left">
+                  <button type="button" class="quiet" id="hint">Show hint</button>
+                  <button type="button" class="quiet" id="reveal">Show answer</button>
+                </div>
+                <div class="action-right">
+                  <span class="shortcut" aria-hidden="true"><kbd id="mod-key">Ctrl</kbd> <kbd>↵</kbd></span>
+                  <button type="submit" class="primary" id="check">Check answer <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+              <p class="hint" id="hint-text" role="status" hidden></p>
+            </form>
+
+            <section id="feedback" class="feedback" aria-label="Feedback" hidden>
+              <div class="result" id="result" role="status">
+                <div id="result-label" class="result-label"></div>
+                <p id="result-text"></p>
+                <div class="model"><span class="eyebrow">One way to say it</span><p lang="de" id="model"></p></div>
+                <p class="rule" id="rule"></p>
+              </div>
+              <div class="feedback-actions">
+                <button class="secondary" id="repair" type="button" hidden>Retry from memory</button>
+                <button class="secondary" id="credit" type="button" hidden>My translation works</button>
+                <button class="secondary" id="log-mistake" type="button" hidden>Log a mistake</button>
+                <button class="primary" id="next" type="button">Next sentence <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+          </article>
+
+          <div class="deck-tools">
+            <span id="deck-size"></span>
+            <button type="button" class="quiet" id="generate">Generate fresh sentences</button>
+          </div>
+          <p class="notice" id="deck-status" role="status" hidden></p>
+
+          <section aria-label="Progress" class="progress">
+            <div><span class="progress-label">Practised today</span><strong id="today">0</strong></div>
+            <div><span class="progress-label">First-try connector accuracy</span><strong id="accuracy">—</strong></div>
+            <div><span class="progress-label">Reviews due</span><strong id="due">0</strong></div>
+          </section>
+          <section class="weaknesses" id="weaknesses" hidden>
+            <h2>Connectors to revisit</h2>
+            <div id="weak-list"></div>
+          </section>
+        </section>
+
+        <section id="history-panel" aria-label="Mistake history" hidden>
+          <div class="history-tools">
+            <label for="filter">Connector <select id="filter"><option value="">All connectors</option></select></label>
+            <button id="export" class="secondary" type="button">Export practice history</button>
+          </div>
+          <div id="history-list"></div>
+          <button id="load-more" class="secondary" type="button" hidden>Show more mistakes</button>
+        </section>
+
+        <p id="storage-status" class="notice" role="status" hidden>Your browser couldn’t save progress. Export your history before closing this page.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
